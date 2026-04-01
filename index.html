@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dune Motors | Premium Car Rental - Egypt & Middle East</title>
+    <meta name="description" content="Dune Motors - Premium car rental across Egypt and the Middle East. Free delivery, unlimited kilometres, full insurance included.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --midnight: #0f172a;
+            --gold: #d4a053;
+            --sand: #e8dcc8;
+            --white: #ffffff;
+            --gold-light: #e8c07a;
+            --midnight-light: #1e293b;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--midnight);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+        }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .sweep-in {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .sweep-in-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .sweep-in-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .sweep-in.visible,
+        .sweep-in-right.visible,
+        .sweep-in-up.visible {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* Stagger children */
+        .stagger-children .sweep-in-up:nth-child(1) { transition-delay: 0s; }
+        .stagger-children .sweep-in-up:nth-child(2) { transition-delay: 0.12s; }
+        .stagger-children .sweep-in-up:nth-child(3) { transition-delay: 0.24s; }
+        .stagger-children .sweep-in-up:nth-child(4) { transition-delay: 0.36s; }
+        .stagger-children .sweep-in-up:nth-child(5) { transition-delay: 0.48s; }
+        .stagger-children .sweep-in-up:nth-child(6) { transition-delay: 0.60s; }
+
+        /* ========== COUNTDOWN BANNER ========== */
+        .countdown-banner {
+            background: linear-gradient(90deg, var(--danger), #dc2626);
+            color: var(--white);
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            position: relative;
+            z-index: 100;
+        }
+        .countdown-banner span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            background: rgba(0,0,0,0.2);
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-inline-start: 8px;
+        }
+
+        /* ========== NAV ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 160, 83, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 0.06em;
+        }
+        .nav-logo em {
+            font-style: normal;
+            color: var(--white);
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--sand);
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: var(--gold);
+            color: var(--midnight);
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 64px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.6) 50%, rgba(15,23,42,0.85) 100%),
+                radial-gradient(ellipse at 80% 20%, rgba(212,160,83,0.15), transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,160,83,0.08), transparent 50%);
+            z-index: 1;
+        }
+        .hero-parallax-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                repeating-linear-gradient(90deg, transparent, transparent 120px, rgba(212,160,83,0.02) 120px, rgba(212,160,83,0.02) 121px);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 80px 0;
+        }
+        .hero-text h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .hero-text h1 .gold { color: var(--gold); }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--sand);
+            max-width: 480px;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+        .hero-trust {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .hero-trust-item {
+            text-align: center;
+        }
+        .hero-trust-item strong {
+            display: block;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        .hero-trust-item span {
+            font-size: 0.75rem;
+            color: rgba(232,220,200,0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* ========== BOOKING FORM ========== */
+        .booking-form {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(212,160,83,0.2);
+            border-radius: 16px;
+            padding: 36px;
+            backdrop-filter: blur(10px);
+        }
+        .booking-form h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+        .booking-form .subtitle {
+            font-size: 0.8rem;
+            color: var(--sand);
+            opacity: 0.7;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--sand);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(212,160,83,0.2);
+            background: rgba(15,23,42,0.6);
+            color: var(--white);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4a053' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .btn-book {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--gold), #c4903f);
+            color: var(--midnight);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-radius: 8px;
+            margin-top: 8px;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212,160,83,0.3);
+        }
+        .form-note {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--sand);
+            opacity: 0.6;
+            margin-top: 12px;
+        }
+
+        /* ========== SECTION SHARED ========== */
+        .section {
+            padding: 100px 0;
+        }
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--sand);
+            opacity: 0.75;
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* ========== VEHICLE FLEET ========== */
+        .fleet-section {
+            background: linear-gradient(180deg, var(--midnight), var(--midnight-light), var(--midnight));
+        }
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .vehicle-card {
+            background: rgba(30,41,59,0.6);
+            border: 1px solid rgba(212,160,83,0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s ease, border-color 0.4s;
+            position: relative;
+        }
+        .vehicle-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,160,83,0.4);
+        }
+        .vehicle-card.popular {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(212,160,83,0.1);
+        }
+        .popular-badge {
+            position: absolute;
+            top: 16px;
+            inset-inline-end: 16px;
+            background: var(--gold);
+            color: var(--midnight);
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+        }
+        .vehicle-image {
+            height: 180px;
+            background: linear-gradient(135deg, rgba(30,41,59,1), rgba(15,23,42,0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .vehicle-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(30,41,59,0.6));
+        }
+        .vehicle-icon {
+            font-size: 4rem;
+            opacity: 0.6;
+        }
+        .availability-badge {
+            position: absolute;
+            top: 12px;
+            inset-inline-start: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15,23,42,0.85);
+            backdrop-filter: blur(8px);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 3;
+        }
+        .availability-badge.low {
+            color: var(--danger);
+        }
+        .availability-badge.medium {
+            color: #f59e0b;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.4); }
+        }
+
+        .vehicle-info {
+            padding: 20px;
+        }
+        .vehicle-name {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .vehicle-type {
+            font-size: 0.75rem;
+            color: var(--sand);
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+        .vehicle-features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .vehicle-features span {
+            font-size: 0.72rem;
+            color: var(--sand);
+            background: rgba(232,220,200,0.08);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .vehicle-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        .walkin-price {
+            font-size: 0.85rem;
+            color: var(--sand);
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+        .online-price {
+            font-size: 1.6rem;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--gold);
+            letter-spacing: 0.03em;
+        }
+        .price-period {
+            font-size: 0.75rem;
+            color: var(--sand);
+            opacity: 0.6;
+        }
+        .vehicle-savings {
+            display: inline-block;
+            background: rgba(34,197,94,0.12);
+            color: var(--success);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .btn-vehicle {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-vehicle.primary {
+            background: var(--gold);
+            color: var(--midnight);
+        }
+        .btn-vehicle.secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid rgba(212,160,83,0.4);
+        }
+        .btn-vehicle:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(212,160,83,0.15);
+        }
+
+        /* ========== TIER LABELS ========== */
+        .tier-label {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .tier-economy {
+            background: rgba(148,163,184,0.15);
+            color: #94a3b8;
+        }
+        .tier-popular {
+            background: rgba(212,160,83,0.2);
+            color: var(--gold);
+        }
+        .tier-vip {
+            background: rgba(139,92,246,0.15);
+            color: #a78bfa;
+        }
+
+        /* ========== WHY DUNE MOTORS ========== */
+        .benefits-section {
+            background: var(--midnight);
+            position: relative;
+        }
+        .benefits-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212,160,83,0.3), transparent);
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .benefit-card {
+            background: rgba(30,41,59,0.4);
+            border: 1px solid rgba(212,160,83,0.1);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212,160,83,0.3);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        .benefit-card h4 {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        .benefit-card p {
+            font-size: 0.85rem;
+            color: var(--sand);
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* ========== SOCIAL PROOF TICKER ========== */
+        .social-toast {
+            position: fixed;
+            bottom: 24px;
+            inset-inline-start: 24px;
+            z-index: 9999;
+            background: rgba(30,41,59,0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212,160,83,0.2);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 340px;
+            transform: translateX(-120%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .social-toast.show {
+            transform: translateX(0);
+        }
+        .social-toast-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .social-toast-text {
+            font-size: 0.8rem;
+            color: var(--sand);
+            line-height: 1.4;
+        }
+        .social-toast-text strong {
+            color: var(--white);
+        }
+        .social-toast-time {
+            font-size: 0.65rem;
+            color: var(--gold);
+            opacity: 0.7;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-section {
+            background: linear-gradient(180deg, var(--midnight-light), var(--midnight));
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .review-card {
+            background: rgba(30,41,59,0.5);
+            border: 1px solid rgba(212,160,83,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.3s;
+        }
+        .review-card:hover {
+            transform: translateY(-4px);
+        }
+        .review-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--sand);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #b8893a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--midnight);
+            font-size: 0.85rem;
+        }
+        .review-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--white);
+        }
+        .review-location {
+            font-size: 0.72rem;
+            color: var(--sand);
+            opacity: 0.6;
+        }
+
+        /* ========== FINAL CTA ========== */
+        .cta-section {
+            background:
+                radial-gradient(ellipse at center, rgba(212,160,83,0.08), transparent 60%),
+                var(--midnight);
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212,160,83,0.3), transparent);
+        }
+        .cta-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 16px;
+        }
+        .cta-scarcity {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.25);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-bottom: 28px;
+            font-size: 0.82rem;
+            color: #fca5a5;
+            font-weight: 600;
+        }
+        .cta-scarcity .pulse-dot {
+            color: var(--danger);
+        }
+        .btn-cta {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--gold), #c4903f);
+            color: var(--midnight);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.06em;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212,160,83,0.3);
+        }
+        .cta-subtext {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: var(--sand);
+            opacity: 0.5;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: rgba(15,23,42,0.95);
+            border-top: 1px solid rgba(212,160,83,0.1);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 0.06em;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            font-size: 0.78rem;
+            color: var(--sand);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .footer-links a:hover { opacity: 1; }
+        .footer-template {
+            font-size: 0.65rem;
+            color: var(--sand);
+            opacity: 0.3;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-top: 16px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(15,23,42,0.98);
+                backdrop-filter: blur(12px);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid rgba(212,160,83,0.15);
+            }
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 60px 0 40px;
+            }
+            .fleet-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr 1fr; }
+            .hero-trust { gap: 20px; }
+            .section { padding: 60px 0; }
+        }
+        @media (max-width: 480px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-trust { flex-wrap: wrap; }
+        }
+
+        /* ========== RTL HINTS ========== */
+        [dir="rtl"] .sweep-in { transform: translateX(80px); }
+        [dir="rtl"] .sweep-in-right { transform: translateX(-80px); }
+        [dir="rtl"] .social-toast { transform: translateX(120%); }
+        [dir="rtl"] .social-toast.show { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">DUNE <em>MOTORS</em></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#fleet">Fleet</a></li>
+                <li><a href="#benefits">Why Us</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#book" class="nav-cta">Book Now</a></li>
+            </ul>
+            <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- COUNTDOWN BANNER -->
+    <div class="countdown-banner" style="margin-top: 64px;">
+        Peak season pricing starts in <span id="countdownTimer">--d --h --m</span> &mdash; Lock in today's rates now
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="book">
+        <div class="hero-bg"></div>
+        <div class="hero-parallax-layer" id="parallaxLayer"></div>
+        <div class="hero-content container">
+            <div class="hero-inner">
+                <div class="hero-text sweep-in">
+                    <h1>DRIVE THE <span class="gold">DESERT</span> IN STYLE</h1>
+                    <p>Premium car rental across Egypt and the Middle East. From the Red Sea coast to the pyramids of Giza, arrive like you belong.</p>
+                    <div class="hero-trust">
+                        <div class="hero-trust-item">
+                            <strong>4,200+</strong>
+                            <span>Happy Drivers</span>
+                        </div>
+                        <div class="hero-trust-item">
+                            <strong>98%</strong>
+                            <span>On-Time Delivery</span>
+                        </div>
+                        <div class="hero-trust-item">
+                            <strong>4.9</strong>
+                            <span>Google Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-form sweep-in-right">
+                    <h3>Reserve Your Ride</h3>
+                    <p class="subtitle">Instant confirmation. Free cancellation up to 24h.</p>
+                    <div class="form-group">
+                        <label for="pickup">Pickup Location</label>
+                        <select id="pickup">
+                            <option>Cairo International Airport</option>
+                            <option>Hurghada Airport</option>
+                            <option>Sharm El Sheikh Airport</option>
+                            <option>Alexandria City Centre</option>
+                            <option>Luxor Airport</option>
+                            <option>Hotel Delivery (Any Location)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickupDate">Pickup Date</label>
+                            <input type="date" id="pickupDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="returnDate">Return Date</label>
+                            <input type="date" id="returnDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type</label>
+                        <select id="vehicleType">
+                            <option>Economy</option>
+                            <option selected>Popular (SUV &amp; Sedan)</option>
+                            <option>VIP &amp; Luxury</option>
+                        </select>
+                    </div>
+                    <button class="btn-book" type="button">Check Availability &amp; Price</button>
+                    <p class="form-note">No payment required to check availability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VEHICLE FLEET -->
+    <section class="section fleet-section" id="fleet">
+        <div class="container">
+            <div class="sweep-in">
+                <p class="section-label">Our Fleet</p>
+                <h2 class="section-title">Choose Your Machine</h2>
+                <p class="section-subtitle">Six classes of vehicle. Every one maintained to airline standards. Online-only pricing beats walk-in rates by up to 40%.</p>
+            </div>
+            <div class="fleet-grid stagger-children">
+
+                <!-- ECONOMY 1 -->
+                <div class="vehicle-card sweep-in-up">
+                    <div class="vehicle-image">
+                        <div class="availability-badge medium">
+                            <span class="pulse-dot"></span> 4 left today
+                        </div>
+                        <span class="vehicle-icon">&#128663;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-economy">Economy</span>
+                        <h3 class="vehicle-name">Hyundai Accent</h3>
+                        <p class="vehicle-type">Compact Sedan &bull; Automatic</p>
+                        <div class="vehicle-features">
+                            <span>A/C</span><span>4 Seats</span><span>Bluetooth</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$65/day</span>
+                            <span class="online-price">$39/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $26/day online</span>
+                        <button class="btn-vehicle secondary">Select</button>
+                    </div>
+                </div>
+
+                <!-- ECONOMY 2 -->
+                <div class="vehicle-card sweep-in-up">
+                    <div class="vehicle-image">
+                        <div class="availability-badge low">
+                            <span class="pulse-dot"></span> Only 2 left!
+                        </div>
+                        <span class="vehicle-icon">&#128664;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-economy">Economy</span>
+                        <h3 class="vehicle-name">Nissan Sunny</h3>
+                        <p class="vehicle-type">Sedan &bull; Automatic</p>
+                        <div class="vehicle-features">
+                            <span>A/C</span><span>5 Seats</span><span>USB</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$70/day</span>
+                            <span class="online-price">$42/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $28/day online</span>
+                        <button class="btn-vehicle secondary">Select</button>
+                    </div>
+                </div>
+
+                <!-- POPULAR 1 (ANCHOR) -->
+                <div class="vehicle-card popular sweep-in-up">
+                    <span class="popular-badge">Most Popular</span>
+                    <div class="vehicle-image">
+                        <div class="availability-badge low">
+                            <span class="pulse-dot"></span> Only 3 left!
+                        </div>
+                        <span class="vehicle-icon">&#128661;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-popular">Popular Choice</span>
+                        <h3 class="vehicle-name">Toyota Camry</h3>
+                        <p class="vehicle-type">Mid-Size Sedan &bull; Automatic</p>
+                        <div class="vehicle-features">
+                            <span>A/C</span><span>5 Seats</span><span>Apple CarPlay</span><span>Cruise</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$110/day</span>
+                            <span class="online-price">$69/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $41/day online</span>
+                        <button class="btn-vehicle primary">Select &mdash; Best Value</button>
+                    </div>
+                </div>
+
+                <!-- POPULAR 2 (ANCHOR) -->
+                <div class="vehicle-card popular sweep-in-up">
+                    <span class="popular-badge">Top Pick</span>
+                    <div class="vehicle-image">
+                        <div class="availability-badge low">
+                            <span class="pulse-dot"></span> Last one!
+                        </div>
+                        <span class="vehicle-icon">&#127949;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-popular">Popular Choice</span>
+                        <h3 class="vehicle-name">Toyota Fortuner</h3>
+                        <p class="vehicle-type">7-Seat SUV &bull; 4WD</p>
+                        <div class="vehicle-features">
+                            <span>A/C</span><span>7 Seats</span><span>4WD</span><span>CarPlay</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$145/day</span>
+                            <span class="online-price">$89/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $56/day online</span>
+                        <button class="btn-vehicle primary">Select &mdash; Best Value</button>
+                    </div>
+                </div>
+
+                <!-- VIP 1 -->
+                <div class="vehicle-card sweep-in-up">
+                    <div class="vehicle-image">
+                        <div class="availability-badge low">
+                            <span class="pulse-dot"></span> Only 1 left!
+                        </div>
+                        <span class="vehicle-icon">&#128663;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-vip">VIP</span>
+                        <h3 class="vehicle-name">Mercedes E-Class</h3>
+                        <p class="vehicle-type">Executive Sedan &bull; Automatic</p>
+                        <div class="vehicle-features">
+                            <span>Leather</span><span>5 Seats</span><span>Driver Avail.</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$280/day</span>
+                            <span class="online-price">$199/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $81/day online</span>
+                        <button class="btn-vehicle secondary">Select</button>
+                    </div>
+                </div>
+
+                <!-- VIP 2 -->
+                <div class="vehicle-card sweep-in-up">
+                    <div class="vehicle-image">
+                        <div class="availability-badge low">
+                            <span class="pulse-dot"></span> Last one!
+                        </div>
+                        <span class="vehicle-icon">&#128664;</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <span class="tier-label tier-vip">VIP</span>
+                        <h3 class="vehicle-name">BMW X5</h3>
+                        <p class="vehicle-type">Luxury SUV &bull; AWD</p>
+                        <div class="vehicle-features">
+                            <span>Leather</span><span>5 Seats</span><span>Panoramic</span><span>Driver</span>
+                        </div>
+                        <div class="vehicle-pricing">
+                            <span class="walkin-price">$350/day</span>
+                            <span class="online-price">$249/DAY</span>
+                        </div>
+                        <span class="vehicle-savings">You save $101/day online</span>
+                        <button class="btn-vehicle secondary">Select</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY DUNE MOTORS -->
+    <section class="section benefits-section" id="benefits">
+        <div class="container">
+            <div class="sweep-in" style="text-align: center; margin-bottom: 48px;">
+                <p class="section-label">The Dune Difference</p>
+                <h2 class="section-title">Why 4,200+ Drivers Trust Us</h2>
+            </div>
+            <div class="benefits-grid stagger-children">
+                <div class="benefit-card sweep-in-up">
+                    <div class="benefit-icon">&#128666;</div>
+                    <h4>Free Delivery</h4>
+                    <p>We bring the car to your hotel, airport or any address. No queues, no shuttle bus, no wasted time.</p>
+                </div>
+                <div class="benefit-card sweep-in-up">
+                    <div class="benefit-icon">&#128222;</div>
+                    <h4>24/7 Support</h4>
+                    <p>Roadside assistance and a dedicated WhatsApp line. Real humans, not bots. Average response: 90 seconds.</p>
+                </div>
+                <div class="benefit-card sweep-in-up">
+                    <div class="benefit-icon">&#127763;</div>
+                    <h4>Unlimited KM</h4>
+                    <p>Drive from Cairo to Aswan and back. No mileage caps, no surprise charges. The road is yours.</p>
+                </div>
+                <div class="benefit-card sweep-in-up">
+                    <div class="benefit-icon">&#128737;</div>
+                    <h4>Insurance Included</h4>
+                    <p>Comprehensive cover built into every booking. CDW, theft protection and third-party liability standard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews-section" id="reviews">
+        <div class="container">
+            <div class="sweep-in">
+                <p class="section-label">What Drivers Say</p>
+                <h2 class="section-title">Real Reviews, Real Journeys</h2>
+                <p class="section-subtitle">Verified reviews from guests who drove with Dune Motors across Egypt.</p>
+            </div>
+            <div class="reviews-grid stagger-children">
+                <div class="review-card sweep-in-up">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"Booked a Fortuner for a week-long Sinai trip. It was delivered spotless to our hotel in Sharm. The 4WD handled the desert roads beautifully. Will not rent from anyone else."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">MK</div>
+                        <div>
+                            <p class="review-name">Mohamed Khaled</p>
+                            <p class="review-location">Cairo, Egypt</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card sweep-in-up">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"The online price was genuinely cheaper than what I was quoted at the airport counter by another company. Free cancellation sealed the deal. Camry was immaculate."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">SH</div>
+                        <div>
+                            <p class="review-name">Sarah Hussain</p>
+                            <p class="review-location">Dubai, UAE</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card sweep-in-up">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"Had a tyre issue near Luxor at 11pm. Called their WhatsApp line and a technician arrived in 40 minutes. That is next-level support. The E-Class was stunning too."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JW</div>
+                        <div>
+                            <p class="review-name">James Whitfield</p>
+                            <p class="review-location">London, UK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="sweep-in-up">
+                <div class="cta-scarcity">
+                    <span class="pulse-dot" style="color: var(--danger);"></span>
+                    <span>Only <strong>7 vehicles</strong> remaining at today's rate</span>
+                </div>
+                <h2 class="section-title">Your Road Starts <span style="color: var(--gold);">Here</span></h2>
+                <p class="section-subtitle" style="margin: 0 auto 32px; text-align: center; max-width: 500px;">Lock in today's pricing before peak season. Free cancellation, instant confirmation, zero risk.</p>
+                <a href="#book" class="btn-cta">Reserve Your Vehicle Now</a>
+                <p class="cta-subtext">No credit card required to reserve &bull; Free cancellation up to 24h</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF TOAST -->
+    <div class="social-toast" id="socialToast">
+        <div class="social-toast-avatar" id="toastAvatar"></div>
+        <div>
+            <p class="social-toast-text" id="toastText"></p>
+            <p class="social-toast-time" id="toastTime"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p class="footer-brand">DUNE MOTORS</p>
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Fleet</a>
+                <a href="#">Locations</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="footer-template">ANTIGRAVITY STUDIO TEMPLATE &mdash; RADICAL CAR RENTAL</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        /* ========== MOBILE NAV ========== */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        /* ========== SET DEFAULT DATES ========== */
+        const today = new Date();
+        const pickupDate = document.getElementById('pickupDate');
+        const returnDate = document.getElementById('returnDate');
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const weekLater = new Date(today);
+        weekLater.setDate(weekLater.getDate() + 7);
+        pickupDate.value = tomorrow.toISOString().split('T')[0];
+        returnDate.value = weekLater.toISOString().split('T')[0];
+
+        /* ========== COUNTDOWN TIMER ========== */
+        (function countdown() {
+            // Peak season = 14 days from now
+            const peakDate = new Date();
+            peakDate.setDate(peakDate.getDate() + 14);
+            peakDate.setHours(0, 0, 0, 0);
+            const el = document.getElementById('countdownTimer');
+
+            function update() {
+                const now = new Date();
+                const diff = peakDate - now;
+                if (diff <= 0) { el.textContent = 'PRICES INCREASED'; return; }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                el.textContent = d + 'd ' + h + 'h ' + m + 'm';
+            }
+            update();
+            setInterval(update, 30000);
+        })();
+
+        /* ========== PARALLAX ========== */
+        const parallaxLayer = document.getElementById('parallaxLayer');
+        let ticking = false;
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(function() {
+                    const scrollY = window.pageYOffset;
+                    parallaxLayer.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        /* ========== INTERSECTION OBSERVER (SCROLL ANIMATIONS) ========== */
+        const animEls = document.querySelectorAll('.sweep-in, .sweep-in-right, .sweep-in-up');
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        animEls.forEach(function(el) { observer.observe(el); });
+
+        /* ========== SOCIAL PROOF TOAST ========== */
+        const proofData = [
+            { name: 'Ahmed', emoji: '&#128100;', car: 'Toyota Camry', location: 'Cairo Airport', time: '3 mins ago' },
+            { name: 'Fatima', emoji: '&#128105;', car: 'Toyota Fortuner', location: 'Sharm El Sheikh', time: '7 mins ago' },
+            { name: 'Oliver', emoji: '&#128104;', car: 'Mercedes E-Class', location: 'Hurghada', time: '12 mins ago' },
+            { name: 'Nour', emoji: '&#128105;', car: 'Hyundai Accent', location: 'Alexandria', time: '15 mins ago' },
+            { name: 'David', emoji: '&#128104;', car: 'BMW X5', location: 'Cairo Hotel', time: '22 mins ago' },
+            { name: 'Layla', emoji: '&#128105;', car: 'Nissan Sunny', location: 'Luxor Airport', time: '28 mins ago' },
+        ];
+        let proofIndex = 0;
+        const toast = document.getElementById('socialToast');
+        const toastAvatar = document.getElementById('toastAvatar');
+        const toastText = document.getElementById('toastText');
+        const toastTime = document.getElementById('toastTime');
+
+        function showToast() {
+            const item = proofData[proofIndex % proofData.length];
+            toastAvatar.innerHTML = item.emoji;
+            toastText.innerHTML = '<strong>' + item.name + '</strong> just booked a ' + item.car + ' &mdash; ' + item.location;
+            toastTime.textContent = item.time;
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 4500);
+            proofIndex++;
+        }
+
+        // First toast after 6 seconds, then every 12 seconds
+        setTimeout(function() {
+            showToast();
+            setInterval(showToast, 12000);
+        }, 6000);
+
+    })();
+    </script>
+
+</body>
+</html>
